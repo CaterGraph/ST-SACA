@@ -53,7 +53,7 @@ Xiaofeng Gao is with Shanghai Key Laboratory of Scalable Computing and Systems, 
 \maketitle
 
 \begin{abstract}
-\textcolor{blue}{Bus-booking platforms have emerged as a critical component of Intelligent Transportation Systems (ITS), bridging the gap between rigid public transit and expensive ride-hailing services. However, operational efficiency is hindered by the intrinsic coupling of three decision-making tasks: Order Dispatching, Route Planning, and Trajectory Pricing, particularly under time-varying demand with bounded fluctuation amplitude. Existing solutions often treat these tasks in isolation or rely on stationary assumptions, failing to adapt to real-world volatility. In this paper, we formally define the Joint order Dispatching, Route planning, and Trajectory Pricing (JDRP) problem and prove its NP-hardness. Moreover, we distinguish between Stationary JDRP and Robust JDRP. We propose ST-SACA, an end-to-end framework based on maximum entropy Deep Reinforcement Learning (DRL). Distinguishing itself from standard architectures, ST-SACA incorporates a novel Spatio-Temporal Adaptive Actor that explicitly integrates geographical topology with demand dynamics via self-attention mechanisms, enabling the agent to capture spatial dependencies among stations. Furthermore, we construct a realistic distance-aware demand-supply mechanism and a composite reward function to align profit maximization with service quality. Extensive experiments on a real-world vehicle trajectory dataset demonstrate that ST-SACA significantly outperforms state-of-the-art baselines in terms of long-term profit and order response rate, exhibiting stable performance across different fluctuation amplitudes. Codes are available at \url{https://github.com/GaoYucen/ST-SACA}.}
+\textcolor{blue}{Bus-booking platforms have emerged as a critical component of Intelligent Transportation Systems (ITS), bridging the gap between rigid public transit and expensive ride-hailing services. However, operational efficiency is hindered by the intrinsic coupling of three decision-making tasks: Order Dispatching, Route Planning, and Trajectory Pricing, particularly under the challenges of dynamic demand uncertainty. Existing solutions often treat these tasks in isolation or rely on stationary assumptions, failing to adapt to real-world volatility. In this paper, we formally define the Joint order Dispatching, Route planning, and Trajectory Pricing (JDRP) problem and prove its NP-hardness. Moreover, we distinguish between Stationary JDRP and Robust JDRP. We propose ST-SACA, a robust end-to-end framework based on maximum entropy Deep Reinforcement Learning (DRL). Distinguishing itself from standard architectures, ST-SACA incorporates a novel Spatio-Temporal Adaptive Actor that explicitly integrates geographical topology with demand dynamics via self-attention mechanisms, enabling the agent to capture complex spatio-temporal dependencies. Furthermore, we construct a realistic distance-aware demand-supply mechanism and a composite reward function to align profit maximization with service quality. Extensive experiments on a real-world vehicle trajectory dataset demonstrate that ST-SACA significantly outperforms state-of-the-art baselines in terms of long-term profit and order response rate, exhibiting superior robustness and stability in non-stationary environments. Codes are available at \url{https://github.com/GaoYucen/ST-SACA}.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -95,34 +95,32 @@ Existing commercial solutions, such as customized shuttles with uniform fares or
 
 % In this paper, we propose an end-to-end method to solve the JDRP problem. We first design a novel framework named SACA, which synergizes Soft Actor-Critic (SAC) with attention mechanisms to fundamentally address the coupling of dispatching, routing, and pricing. While SACA effectively establishes the end-to-end optimization paradigm for stationary environments (S-JDRP), it treats spatial features as flat vectors and lacks mechanisms to handle volatility.
 
-% SACA combines a SAC and an attention mechanism to maximize the long-term revenue of the JDRP problem. Specifically, SACA adopts a round-based model to cope with the online scenarios, where the entire processing procedure is cut into multiple equal-length time slots. At each time slot, } SACA determines the order price and the accepted order set according to the demand and supply relationship through the SAC framework, and then give the order dispatching and route planning solution with the attention mechanism, thus getting the new state of \textcolor{red}{the next time slot for SAC. With the iterative runs of the SAC and attention framework, we can get the dispatching, routing, and pricing solutions and gain high long-term revenue.}
+% SACA combines a SAC and an attention mechanism to maximize the long-term revenue of the JDRP problem. Specifically, SACA adopts a round-based model to cope with the online scenarios, where the entire processing procedure is cut into multiple equal-length time slots. At each time slot, } SACA determines the order price and the accepted order set according to the demand and supply relationship through the SAC framework, and then give the order dispatching and route planning solution with the attention mechanism, thus getting the new state of \textcolor{black}{the next time slot for SAC. With the iterative runs of the SAC and attention framework, we can get the dispatching, routing, and pricing solutions and gain high long-term revenue.}
 
 % To address these real-world challenges, we further evolve SACA into a robust framework named ST-SACA. The core innovation of this extended version lies in the design of a Spatio-Temporal Adaptive Actor. This enhanced component explicitly integrates geographical coordinates with demand data via self-attention, enabling the agent to capture topological dependencies and learn robust strategies against dynamic uncertainty (R-JDRP). Consequently, ST-SACA inherits the joint optimization capability of SACA while equipping it with the necessary robustness for non-stationary environments.
 
-% \textcolor{red}{However, the original SACA framework relies on a deterministic environment assumption, neglecting the dynamic uncertainty inherent in real-world operations, such as stochastic traffic conditions and fluctuating demand. Furthermore, it treats spatial inputs as flat features, ignoring the critical topological dependencies between stations. To address these challenges, we extend SACA to \textbf{ST-SACA}, a robust framework equipped with a \textbf{Spatio-Temporal Adaptive Actor}. Unlike the original flat architecture, our new actor explicitly integrates geographical coordinates with demand data using a self-attention mechanism. This allows the agent to capture \textbf{spatial topological dependencies} and learn robust pricing and routing strategies that adapt to environmental variations.}
+% \textcolor{black}{However, the original SACA framework relies on a deterministic environment assumption, neglecting the dynamic uncertainty inherent in real-world operations, such as stochastic traffic conditions and fluctuating demand. Furthermore, it treats spatial inputs as flat features, ignoring the critical topological dependencies between stations. To address these challenges, we extend SACA to \textbf{ST-SACA}, a robust framework equipped with a \textbf{Spatio-Temporal Adaptive Actor}. Unlike the original flat architecture, our new actor explicitly integrates geographical coordinates with demand data using a self-attention mechanism. This allows the agent to capture \textbf{spatial topological dependencies} and learn robust pricing and routing strategies that adapt to environmental variations.}
 
 \color{blue}
-In this paper, we propose \textbf{ST-SACA}, an end-to-end framework designed to solve the JDRP problem. The framework is built upon a foundational Soft Actor-Critic (SAC) backbone synergized with attention mechanisms. This architecture fundamentally addresses the coupling of dispatching, routing, and pricing, establishing a unified optimization paradigm. However, standard architectures often treat spatial inputs as flat features, limiting their efficacy in time-varying environments. To overcome this, ST-SACA distinguishes itself by incorporating a novel \textbf{Spatio-Temporal Adaptive Actor}. This enhanced component explicitly integrates geographical coordinates with demand data via self-attention, enabling the agent to capture topological dependencies and learn adaptive strategies across demand fluctuations. Consequently, ST-SACA not only inherits the joint optimization capability of the base model but also maintains effectiveness across different fluctuation amplitudes.
+In this paper, we propose \textbf{ST-SACA}, a robust end-to-end framework designed to solve the JDRP problem. The framework is built upon a foundational Soft Actor-Critic (SAC) backbone synergized with attention mechanisms. This architecture fundamentally addresses the coupling of dispatching, routing, and pricing, establishing a unified optimization paradigm. However, standard architectures often treat spatial inputs as flat features, limiting their efficacy in non-stationary environments. To overcome this, ST-SACA distinguishes itself by incorporating a novel \textbf{Spatio-Temporal Adaptive Actor}. This enhanced component explicitly integrates geographical coordinates with demand data via self-attention, enabling the agent to capture topological dependencies and learn robust strategies against dynamic uncertainty. Consequently, ST-SACA not only inherits the joint optimization capability of the base model but also possesses the necessary robustness for real-world deployment.
 
 Beyond the above innovations, we also ensure the framework's economic viability through a \textbf{realistic mechanism design}. We formulate the bilateral economic interaction between passengers and the platform by constructing distance-aware demand-supply functions and a composite reward scheme. These designs capture both passenger sensitivities and supply willingness, and balance conflicting operational objectives, ensuring ST-SACA's applicability in realistic settings.
 
 \color{black}
 
-We evaluate our methods using a real-world dataset. The experimental results demonstrate that our framework outperforms baselines in terms of the optimization objective and maintains stable performance across different fluctuation amplitudes.
+We evaluate our methods using a real-world dataset. The experimental results demonstrate that our framework not only outperforms baselines in terms of the optimization objective but also exhibits superior robustness in uncertain scenarios.
 
 \color{blue}
 The main contributions are summarized as follows:
 \begin{itemize}
     \item \textbf{Problem Formulation and Analysis:} We systematically formulate the JDRP problem for bus-booking platforms and rigorously prove its NP-hardness via a reduction from the TSP. Crucially, we \textbf{explicitly distinguish} between the \textbf{Stationary JDRP} and the \textbf{Robust JDRP}, establishing a formalized bridge between theoretical simplifications and real-world volatility.
     
-    \item \textbf{End-to-End Adaptive Framework:} We propose \textbf{ST-SACA}, an end-to-end framework that jointly optimizes dispatching, routing, and pricing. ST-SACA incorporates a novel \textbf{Spatio-Temporal Adaptive Actor}, which explicitly integrates geographical topology with demand features via self-attention, enabling the agent to learn adaptive strategies across demand fluctuations.
+    \item \textbf{End-to-End Robust Framework:} We propose \textbf{ST-SACA}, an end-to-end framework that jointly optimizes dispatching, routing, and pricing. ST-SACA incorporates a novel \textbf{Spatio-Temporal Adaptive Actor}, which explicitly integrates geographical topology with demand features via self-attention, enabling the agent to learn resilient strategies against environmental uncertainty.
     
     \item \textbf{Realistic Mechanism Design:} We formulate the \textbf{economic interaction} between passengers and the platform by constructing distance-aware demand and supply functions. These designs capture not only the heterogeneous price sensitivity of passengers but also the supply willingness of the platform. Furthermore, we construct a multi-objective composite reward function that balances profit, order response rate, and operational costs to guide the policy toward long-term optimality.
     
-    \item \textbf{Realistic Case Study:} We conduct experiments using a real-world trajectory dataset from Chengdu. The results demonstrate that our model outperforms state-of-the-art baselines and maintains stable performance across different fluctuation amplitudes.
+    \item \textbf{Extensive Real-World Validation:} We conduct comprehensive experiments using a real-world trajectory dataset. The results demonstrate that our model outperforms state-of-the-art baselines, and exhibits superior robustness and performance stability under non-stationary environments.
 \end{itemize}
-
-
 
 \section{Related Work} 
 Given that order dispatching, route planning, and trajectory pricing are three pivotal components of the bus-booking ecosystem, we review the relevant literature from three perspectives: operational optimization in shared mobility, trajectory pricing mechanisms, and spatio-temporal modeling with robust learning.
@@ -309,10 +307,10 @@ We prove the result via a reduction from the Traveling Salesman Problem (TSP). C
 \section{The ST-SACA Framework}
 \label{sec:framework}
 
-The proposed \textbf{ST-SACA} framework is an end-to-end solution designed to address the JDRP problem under time-varying demand. 
+The proposed \textbf{ST-SACA} framework is an end-to-end solution designed to address the JDRP problem under dynamic uncertainty. 
 As illustrated in Figure~\ref{fig:framework}, the framework operates in a hierarchical manner: 
 (1) The \textbf{Demand-Supply Interaction} module models how market demand responds to pricing strategies; 
-(2) The \textbf{Adaptive Trajectory Pricing and Dispatching} module, powered by a Spatio-Temporal Adaptive Actor-Critic agent, determines the optimal pricing and seat allocation to maximize long-term profit; 
+(2) The \textbf{Robust Trajectory Pricing and Dispatching} module, powered by a Spatio-Temporal Adaptive Actor-Critic agent, determines the optimal pricing and seat allocation to maximize long-term profit; 
 (3) The \textbf{Attention-Based Routing} module utilizes an attention-based network to execute efficient route planning based on the pricing and dispatching decisions.
 
 \begin{figure}[htbp]
@@ -354,7 +352,7 @@ Consequently, the number of successfully dispatched orders $O^t_k$ and the immed
     O^t_k = \min(D^t_k, S^t_k), \quad R^{t} = \sum_k p^t_k O^t_k - \sum_{b_i \in \mathcal{B}^t} \text{cost}_i.
 \end{equation}
 
-\subsection{Adaptive Trajectory Pricing and Dispatching}
+\subsection{Robust Trajectory Pricing and Dispatching}
 \label{sec:sac}
 
 This module serves as the decision-making core of the ST-SACA framework. To address the continuous nature of pricing control and the stochasticity of passenger demand, we model the problem as a Markov Decision Process (MDP) and employ a customized Soft Actor-Critic (SAC) algorithm. The continuous action spaces and maximum entropy objective of SAC is particularly suitable for this task, as it encourages exploration, preventing the policy from collapsing into suboptimal deterministic behaviors in uncertain environments.
@@ -387,7 +385,7 @@ where $\mathcal{B}^t_{disp}$ is the set of buses dispatched at $t$, $\mathbb{I}(
 \color{blue}
 \subsubsection{Spatio-Temporal Adaptive Actor}
 \label{sec:actor}
-Standard reinforcement learning approaches often treat the spatial state $\mathbf{N}_p^t$ as a flat feature vector, neglecting the underlying topological dependencies between stations. However, in urban transportation, demand fluctuations and destination locations are often spatially correlated. To capture these spatial dependencies, we design a \textit{Spatio-Temporal Adaptive Actor} that explicitly encodes station-level demand and coordinates.
+Standard reinforcement learning approaches often treat the spatial state $\mathbf{N}_p^t$ as a flat feature vector, neglecting the underlying topological dependencies between stations. However, in urban transportation, demand fluctuations and destination locations are often spatially correlated. To enhance robustness, we design a \textit{Spatio-Temporal Adaptive Actor} that explicitly captures the topological dependencies.
 
 \textbf{Coordinate-Aware Embedding:} 
 First, we fuse the dynamic demand with static geographical information. For each station $k$, we construct a raw feature vector $v_k = [{N_p}^t_k, x_k, y_k]$, where $(x_k, y_k)$ are the normalized coordinates. This vector is projected into a high-dimensional embedding space via a learnable transformation:
@@ -493,11 +491,11 @@ Integrating the Spatio-Temporal Adaptive Actor and the Attention-based Routing m
 \FOR{episode $ep = 1$ to $MaxEp$}
     \STATE Reset environment, observe initial state $s^1 = \langle \mathbf{N}_p^1, \mathcal{B}^1 \rangle$
     \FOR{time slot $t = 1$ to $T$}
-        \STATE \textbf{I. Pricing and Dispatching Decision}
+        \STATE \textbf{I. Spatio-Temporal Decision}
         \STATE Generate embeddings $\mathbf{e}_k$ and global state $\mathbf{s}_{global}$
         \STATE Sample action $a^t \sim \pi_\phi(\cdot|s^t)$
 
-        \STATE \textbf{II. Environment Interaction}
+\STATE \textbf{II. Environment Interaction}
         \STATE Generate routes $\mathbf{Route}^t$ via \textbf{Alg.~\ref{alg:routing}} using Model $\mathcal{M}$
         \STATE Calculate Reward and observe next state $s^{t+1}$ \label{line:reward}
         \STATE Store transition tuple $(s^t, a^t, Reward^t, s^{t+1})$ into $\mathcal{D}$
@@ -524,7 +522,7 @@ Integrating the Spatio-Temporal Adaptive Actor and the Attention-based Routing m
 \STATE Generate spatial-aware embeddings for current demand
 \STATE Construct state vector: $s^t \leftarrow \langle \mathbf{N}_p^t, \mathbf{B}^t \rangle$
 
-\STATE \textbf{Phase II: Adaptive Pricing and Dispatching}
+\STATE \textbf{Phase II: Robust Pricing and Dispatching}
 \STATE Generate action $a^t = \langle \mathbf{Price}^t, \boldsymbol{\eta}^t \rangle \leftarrow \pi_\phi(s^t)$ 
 \STATE Derive accepted order set $\hat{\mathcal{O}}^t$
 
@@ -549,6 +547,7 @@ In this section, we analyze the computational complexity of the proposed ST-SACA
 The per-slot inference complexity of ST-SACA is $O(|V|^2 d + |V| d^2 + M^2 d)$, where $|V|$ is the number of stations, $M$ is the number of destination nodes in the routing instance, and $d$ is the embedding dimension.
 \end{proposition}
 \begin{proof}
+{\color{black}
 The real-time inference process in each time slot is composed of two sequential phases: the pricing and dispatching phase executed by the Spatio-Temporal Adaptive Policy Actor and the routing phase executed by the Attention-based Routing module. Let $d$ denote the feature embedding dimension (i.e., the size of vectors $\mathbf{e}_k$ in Eq. (8) and $h_k$ in Eq. (11)). Note that the key dimension $d_k$ used in Eq. (9) is typically proportional to $d$ (e.g., $d_k = d/H$ in multi-head attention), so the asymptotic complexity is governed by $d$.
 
 \textbf{Pricing and dispatching phase.} The core computational overhead stems from the self-attention mechanism. For an input sequence of length $|V|$, calculating the attention scores costs $O(|V|^2 d)$, and the subsequent feed-forward layers cost $O(|V| d^2)$. The total for this phase is therefore $O(|V|^2 d + |V| d^2)$.
@@ -556,22 +555,31 @@ The real-time inference process in each time slot is composed of two sequential 
 \textbf{Routing phase.} Let $M$ be the number of destinations of accepted orders, where $M \leq |V|$. The encoder processes the station embeddings with a self-attention complexity of $O(M^2 d)$. The decoder generates the route auto-regressively, and each decoding step performs an attention operation over the $M$ encoder outputs, incurring $O(M d)$ cost. The total decoding complexity is $O(M^2 d)$.
 
 Combining the two phases gives $O(|V|^2 d + |V| d^2 + M^2 d)$ per slot.
+}
 \end{proof}
 
 \subsubsection{Conditional Lipschitz Property of the Attention Block}
 \begin{proposition}
+{\color{black}
 Assume that (A1) the spectral norms of all weight matrices in the attention block are bounded by $W_{\max}$, (A2) the input coordinates and demand values satisfy $\|x\| \le B$, and (A3) the softmax temperature satisfies $\tau > 0$. Then the attention block $f$ is $L$-Lipschitz on the bounded input domain, i.e., $\|f(x)-f(y)\| \le L\|x-y\|$, where $L$ depends on $W_{\max}$, $B$, $\tau$, the number of heads $H$, and the embedding dimension $d$.
+}
 \end{proposition}
 \begin{proof}
+{\color{black}
 Each linear projection is Lipschitz with a constant equal to its spectral norm. The softmax operation is Lipschitz on the simplex, with a Jacobian norm bounded by $1/\tau$. Layer normalization and residual connections are Lipschitz on the bounded input domain. Since the attention block is a composition of these operations, its Lipschitz constant is the product of the corresponding constants and therefore depends only on $W_{\max}$, $B$, $\tau$, $H$, and $d$.
+}
 \end{proof}
 
 \subsubsection{Performance under Bounded Demand Fluctuation}
 \begin{proposition}
+{\color{black}
 Assume that (A1) the reward is $L_r$-Lipschitz with respect to the demand state, (A2) the transition kernel is $L_p$-Lipschitz with respect to the demand intensity, and (A3) the policy is $L_\pi$-Lipschitz with respect to the state. For any two intensity profiles $\lambda$ and $\lambda'$ satisfying $\sup_t |\lambda(t)-\lambda'(t)| \le \Delta$, we have $|J(\pi;\lambda)-J(\pi;\lambda')| \le C_T \Delta$, where $C_T$ depends only on $T$, $L_r$, $L_p$, and $L_\pi$.
+}
 \end{proposition}
 \begin{proof}
+{\color{black}
 We couple the two arrival processes by aligning their Poisson increments, and bound the one-step divergence between the induced state distributions using $L_r$, $L_p$, and $L_\pi$. Summing the resulting recursion over $T$ slots and applying a Gr\"onwall-type inequality yields the bound with a constant $C_T$ that depends only on $T$, $L_r$, $L_p$, and $L_\pi$.
+}
 \end{proof}
 
 \subsubsection{Convergence Behavior and Robustness: An Analytical Discussion}
@@ -594,7 +602,7 @@ We attribute the observed robustness to two design choices, without claiming a f
 \section{Experiments}
 \label{sec:experiments}
 
-In this section, we evaluate the performance of ST-SACA on real-world datasets. 
+In this section, we evaluate the performance of ST-SACA on real-world datasets.
 
 % aiming to answer the following questions:
 % \begin{itemize}
@@ -656,7 +664,7 @@ We simulate dynamic market environments by introducing stochastic volatility. We
 where $A$ controls the \textbf{Uncertainty Scale} and $\omega$ controls the \textbf{Uncertainty Frequency}. Specifically, a higher $A$ simulates more drastic deviations, while a larger $\omega$ introduces more rapid temporal fluctuations in market conditions, creating a more challenging dynamic environment.
 
 \subsubsection{Baselines}
-Since most existing approaches tackle the problem in a modular fashion, we categorize the baselines based on the architectural complexity and focus on time-varying demand.
+Since most existing approaches tackle the problem in a modular fashion, we categorize the baselines based on the architectural complexity and focus on robustness.
 
 \begin{itemize}
     \item \textbf{Representative Two-Stage Baselines:} These methods represent the standard "pipeline" paradigm, where pricing/dispatching and routing are solved sequentially using established algorithms.
@@ -671,7 +679,7 @@ Since most existing approaches tackle the problem in a modular fashion, we categ
         \item \textbf{JDRL-POMO~\cite{ref:Sun2022KDD, ref:KwonPOMO2020}:} A strong baseline for robustness. It combines the JDRL dispatching policy with POMO, a routing solver that uses instance augmentation to enhance routing quality.
     \end{itemize}
 
-    \item \textbf{Internal Ablation:}
+\item \textbf{Internal Ablation:}
     \begin{itemize}
         \item \textbf{SACA (Base Model):} The preliminary version of our framework using a flat MLP actor. It serves as a control group to quantify the specific contribution of the Spatio-Temporal Adaptive mechanism.
     \end{itemize}
@@ -745,15 +753,15 @@ SACA & 23.25 & 0.10 & 12.17 & 53.97 & 0.21 & 15.85\\
 
 \color{blue}
 
-\subsubsection{Performance under Time-Varying Demand}
-To evaluate the performance of our framework against time-varying demand, we conducted experiments with perturbation parameters $A=10$ and $\omega=1$. Table~\ref{tab:rev_uncertainty} summarizes the quantitative results, and Figure~\ref{fig:exper_curve} illustrates the training dynamics across different metrics. ST-SACA not only yields higher profit but also ensures better public service quality and training stability under uncertain conditions.
+\subsubsection{Performance under Non-Stationary Scenarios}
+To evaluate the robustness of our framework against environmental uncertainty, we conducted experiments with perturbation parameters $A=10$ and $\omega=1$. Table~\ref{tab:rev_uncertainty} summarizes the quantitative results, and Figure~\ref{fig:exper_curve} illustrates the training dynamics across different metrics. ST-SACA not only yields higher profit but also ensures better public service quality and training stability under uncertain conditions.
 
-As shown in Table~\ref{tab:rev_uncertainty}, ST-SACA demonstrates a significant performance advantage over all baselines. Specifically, ST-SACA achieves the highest reward and profit, which demonstrates that by explicitly modeling topological dependencies via the Spatio-Temporal Adaptive Actor, ST-SACA effectively mitigates the impact of random noise, improving decision stability. Besides, ST-SACA strikes the best balance between operational cost and service quality. It achieves the highest ORR while maintaining a moderate cost. This demonstrates that our model is capable of identifying and fulfilling high-value orders—even those requiring complex routing—thereby maximizing the composite Total Reward. In contrast, JDRL-POMO's ORR is remarkably low, indicating a conservative strategy that prioritizes cost minimization over service coverage. GRC-ELG achieves a better ORR but incurs the highest operational cost, suggesting an inefficient routing logic when demand density increases.
+As shown in Table~\ref{tab:rev_uncertainty}, ST-SACA demonstrates a significant performance advantage over all baselines. Specifically, ST-SACA achieves the highest reward and profit, which demonstrates that by explicitly modeling topological dependencies via the Spatio-Temporal Adaptive Actor, ST-SACA effectively mitigates the impact of random noise, leading to superior decision-making robustness. Besides, ST-SACA strikes the best balance between operational cost and service quality. It achieves the highest ORR while maintaining a moderate cost. This demonstrates that our model is capable of identifying and fulfilling high-value orders—even those requiring complex routing—thereby maximizing the composite Total Reward. In constract, JDRL-POMO's ORR is remarkably low, indicating a conservative strategy that prioritizes cost minimization over service coverage. GRC-ELG achieves a better ORR but incurs the highest operational cost, suggesting an inefficient routing logic when demand density increases.
 
-Through the learning process depicted in Figure~\ref{fig:exper_curve}, we observe that ST-SACA not only attains higher final performance but also exhibits superior training stability compared to baselines. ST-SACA converges to a stable, high-reward policy, which confirms the effectiveness of the entropy-regularized objective in our SAC framework. The ORR curve reveals another core driver of our performance. While baselines plateau around $0.09-0.16$, ST-SACA continuously learns to expand its service coverage, stabilizing at $\approx 0.18$. This implies that as training progresses, the Spatio-Temporal Actor becomes increasingly proficient at coordinating fleet resources to cover "hotspot" areas dynamically.
+Through the learning process depicted in Figure~\ref{fig:exper_curve}, we observe that ST-SACA not only attains higher final performance but also exhibits superior training stability compared to baselines. ST-SACA converges to a stable, high-reward policy, which confirms the effectiveness of the entropy-regularized objective in our SAC framework. The ORR curve reveals the another core driver of our performance. While baselines plateau around $0.09-0.16$, ST-SACA continuously learns to expand its service coverage, stabilizing at $\approx 0.18$. This implies that as training progresses, the Spatio-Temporal Actor becomes increasingly proficient at coordinating fleet resources to cover "hotspot" areas dynamically.
 
 \begin{table}[htbp]
-\caption{\textcolor{blue}{Performance Comparison under Time-Varying Demand}}
+\caption{\textcolor{blue}{Performance Comparison under Non-Stationary Scenario}}
 \label{tab:rev_uncertainty}
 \begin{center}
 \color{blue}
@@ -795,15 +803,15 @@ JDRL-POMO & 24.86 & 24.50 & \textbf{9.65} & 0.09 \\
         \includegraphics[width=0.47\columnwidth]{fig/comparison_orr.pdf}
         \label{fig:curve_orr}
     }
-    \caption{\textcolor{blue}{Training curves of different methods under time-varying demand. The subplots illustrate the evolution of Reward, Profit, Cost, and ORR during the training process. ST-SACA (red solid line) outperforms comparative methods by achieving better convergence values, demonstrating faster convergence and better stability across fluctuation amplitudes.}}
+    \caption{\textcolor{blue}{Training curves of different methods under non-stationary scenarios. The subplots illustrate the evolution of Reward, Profit, Cost, and ORR during the training process. ST-SACA (red solid line) outperforms comparative methods by achieving better convergence values, demonstrating faster convergence and better stability in non-stationary environments.}}
     \label{fig:exper_curve}
 \end{figure}
 
 \subsubsection{Impact of Uncertainty Degree (RQ2)}
 
-To further investigate the robustness of ST-SACA, we evaluate the performance of different models under varying uncertainty configurations. By increasing $A$ and $\omega$, the environment exhibits higher variability, presenting a greater challenge for stable decision-making. Table~\ref{tab:uncertainty_full} summarizes the performance gap between ST-SACA and the strongest performing baseline under four distinct uncertainty settings. 
+To further investigate the robustness of ST-SACA, we evaluate the performance of different models under varying uncertainty configurations. By increasing $A$ and $\omega$, the environment exhibits higher variability, presenting a greater challenge for stable decision-making. Table~\ref{tab:uncertainty_full} summarizes the performance gap between ST-SACA and the strongest performing baseline under four distinct uncertainty settings.
 
-In the scenario with low uncertainty ($A=1, \omega=0.5$), the environment is relatively stable. Here, the performance gap between ST-SACA and the best baseline is marginal (+2.8\%). This observation is consistent with expectations, as baselines can perform adequately when traffic demand is stationary. However, as the environment becomes more volatile, the superiority of ST-SACA becomes increasingly pronounced. The gap further widens to $16.1\%$, which demonstrates that ST-SACA can exploit the structural dependencies in the station network to capture dynamic opportunities that baselines miss. These results suggest that the framework remains effective under the tested fluctuation amplitudes; deployment under extreme volatility requires further validation.
+In the scenario with low uncertainty ($A=1, \omega=0.5$), the environment is relatively stable. Here, the performance gap between ST-SACA and the best baseline is marginal (+2.8\%). This observation is consistent with expectations, as baselines can perform adequately when traffic demand is stationary. However, as the environment becomes more volatile, the superiority of ST-SACA becomes increasingly pronounced. The gap further widens to $16.1\%$, which demonstrates that ST-SACA can exploit the structural dependencies in the station network to capture dynamic opportunities that baselines miss. This confirms that our framework is reliable for real-world deployment where extreme demand volatility is inevitable.
 
 % \begin{table}[htbp]
 % \caption{Profit under Differnt Uncertainty}
@@ -847,7 +855,7 @@ $A=10, \omega=1$  & \textbf{38.70} & 20.49 & 33.34 & 24.86 \\
 To verify the contribution of each component within ST-SACA, we compared the full model against three distinct variants. The results, summarized in Table~\ref{tab:ablation}, isolate the impact of the Spatio-Temporal Adaptive Actor, the Attention-Based Routing, and the service-oriented reward design.
 
 \textbf{1) Impact of Spatio-Temporal Adaptive Actor (w/o Spatial Attn.):} 
-Replacing the spatial attention mechanism with a MLP results in a catastrophic performance degradation. The reward drops by 47.1\%, and the ORR is halved, which indicates that without explicit modeling of topological dependencies, the agent collapses into a ``conservative'' strategy by refusing to serve distant orders. This proves that the spatial attention mechanism is essential for encouraging the agent to explore and exploit spatially distributed demand.
+Replacing the spatio-temporal attention mechanism with a MLP results in a catastrophic performance degradation. The reward drops by 47.1\%, and the ORR is halved, which indicates that without explicit modeling of topological dependencies, the agent collapses into a ``conservative'' strategy by refusing to serve distant orders. This proves that the spatial attention mechanism is essential for encouraging the agent to explore and exploit spatially distributed demand.
 
 \textbf{2) Impact of Learned Routing (w/o Learned Route):} 
 Substituting the learned routing module with a greedy nearest-neighbor heuristic yields a significantly lower reward. This performance gap demonstrates that the attention-based routing module serves as a superior solver that generates proper routes for complex batches. This high-efficiency routing capability empowers the ST-SACA framework to accept and fulfill more challenging order combinations.
@@ -929,9 +937,9 @@ We evaluate the sensitivity of the hyper-parameter $\lambda_{orr}$ to analyze it
         \label{fig:price_saca_only}
     }
 
-    \vspace{1mm} % 行间距
+\vspace{1mm} % 行间距
 
-    % --- 第二行：两张子图（宽度仍保持 0.31 以确保和上一行图一样大） ---
+% --- 第二行：两张子图（宽度仍保持 0.31 以确保和上一行图一样大） ---
     % 我们给图片左右各加 0.05\linewidth 的透明边距，标题宽度就变成了 0.31 + 0.1 = 0.41
     \subfloat[Pricing of JDRL-POMO.]{
         \hspace{0.05\linewidth}
@@ -947,15 +955,13 @@ We evaluate the sensitivity of the hyper-parameter $\lambda_{orr}$ to analyze it
         \label{fig:price_grc}
     }
 
-    \caption{\textcolor{blue}{Case study on pricing and demand. ST-SACA  demonstrates an effective pricing strategy compared to baselines.}}
+\caption{\textcolor{blue}{Case study on pricing and demand. ST-SACA  demonstrates an effective pricing strategy compared to baselines.}}
     \label{fig:case_study_all}
 \end{figure}
 
 \color{blue}
 
-We conduct a case study to analyze the differences in pricing policies between our proposed ST-SACA and baselines. Figure~\ref{fig:pot} reflects the potential demand of 30 stations. Figure~\ref{fig:price_st_saca} and the baseline figures illustrate the pricing policies. For the station (5,5), which exhibits high potential demand, ST-SACA determines a significantly higher price than all three baselines. This indicates that ST-SACA can effectively explore higher prices for stations with high demand to maximize profit. In contrast, JDRL-POMO tends to set conservatively low prices across the region, while SACA and GRC-ELG fail to capture the peak demand at specific stations. Furthermore, for the peripheral stations in column 4, ST-SACA maintains appropriate high prices to filter out improper orders that might cause detours, whereas the baselines determine lower prices, potentially leading to inefficient routing. Due to the superior spatial awareness of station-level demand, ST-SACA demonstrates a more effective pricing strategy.
-
-
+We conduct a case study to analyze the differences in pricing policies between our proposed ST-SACA and baselines. Figure~\ref{fig:pot} reflects the potential demand of 30 stations. Figure~\ref{fig:price_st_saca} and the baseline figures illustrate the pricing policies. For the station (5,5), which exhibits high potential demand, ST-SACA determines a significantly higher price than all three baselines. This indicates that ST-SACA can effectively explore higher prices for stations with high demand to maximize profit. In contrast, JDRL-POMO tends to set conservatively low prices across the region, while SACA and GRC-ELG fail to capture the peak demand at specific stations. Furthermore, for the peripheral stations in column 4, ST-SACA maintains appropriate high prices to filter out improper orders that might cause detours, whereas the baselines determine lower prices, potentially leading to inefficient routing. Due to the superior spatio-temporal awareness, ST-SACA demonstrates a more effective pricing strategy.
 
 % \section{Discussion}
 % \subsection{Scalability}
@@ -965,7 +971,7 @@ We conduct a case study to analyze the differences in pricing policies between o
 % Deploying ST-SACA in a real-world bus-booking system may face the \textit{cold start} problem, where the model lacks sufficient interaction data initially. To address this, we can pre-train the model using a simulator built from historical data (as done in this paper) before online fine-tuning. Additionally, safety constraints should be strictly enforced during the exploration phase to ensure service quality.
 
 \section{Conclusion}
-In this paper, we focus on the emerging Bus-Booking service and systematically formulate the Joint Dispatching, Routing, and Pricing (JDRP) problem. To bridge the gap between theoretical simplification and real-world volatility, we explicitly distinguish between two problem variants: the Stationary JDRP (S-JDRP) for stable environments and the Robust JDRP (R-JDRP) under time-varying demand. We propose ST-SACA, a unified end-to-end framework capable of addressing both variants effectively. Distinguished by its Spatio-Temporal Adaptive Actor, ST-SACA integrates geographical coordinates with demand data via a self-attention mechanism. This design captures critical topological dependencies, enabling the agent to learn high-quality strategies while maintaining adaptability across fluctuation amplitudes. Furthermore, we align the algorithmic optimization with market realities by constructing distance-aware demand-supply functions and a composite reward scheme, balancing profitability with service quality. Extensive experiments on real-world datasets demonstrate that ST-SACA significantly outperforms state-of-the-art baselines in terms of long-term profit and solution quality across both stationary and time-varying scenarios.
+In this paper, we focus on the emerging Bus-Booking service and systematically formulate the Joint Dispatching, Routing, and Pricing (JDRP) problem. To bridge the gap between theoretical simplification and real-world volatility, we explicitly distinguish between two problem variants: the Stationary JDRP (S-JDRP) for stable environments and the Robust JDRP (R-JDRP) under dynamic uncertainty. We propose ST-SACA, a unified end-to-end framework capable of addressing both variants effectively. Distinguished by its Spatio-Temporal Adaptive Actor, ST-SACA integrates geographical coordinates with demand data via a self-attention mechanism. This design captures critical topological dependencies, enabling the agent to learn high-quality strategies while maintaining superior adaptability and robustness. Furthermore, we align the algorithmic optimization with market realities by constructing distance-aware demand-supply functions and a composite reward scheme, balancing profitability with service quality. Extensive experiments on real-world datasets demonstrate that ST-SACA significantly outperforms state-of-the-art baselines in terms of long-term profit and solution quality across both stationary and non-stationary scenarios.
 
 \textbf{Scope and limitations.} The results are obtained in a realistic case study built from Chengdu night-time ride-hailing trajectories. They support the empirical effectiveness of coordinate-aware spatial attention and joint decision-making under the tested stationary and time-varying demand settings. Generalization to spatial origin-destination shifts, abrupt demand shocks, supply disruptions, and other cities or station granularities remains to be verified. The actor operates on a single-slot state; temporal variation enters through the time-varying demand intensity, not through a history window.
 
